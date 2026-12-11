@@ -1,0 +1,9 @@
+[project]
+name = "omnisearch"
+version = "1.0.0"
+description = "Multimodal hybrid search engine: BM25 + dense vectors + CLIP + reranking"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,392 @@
+{
+  "generated_at": 1796911286.022806,
+  "models": {
+    "text_embedder": "sentence-transformers/all-MiniLM-L6-v2 (onnx)",
+    "clip": "ViT-B-32/openai (onnx)",
+    "reranker": "Xenova/ms-marco-MiniLM-L-6-v2 (onnx)",
+    "runtimes": {
+      "text": "onnx",
+      "clip": "onnx",
+      "reranker": "onnx"
+    }
+  },
+  "configs": {
+    "bm25": {
+      "P@1": 0.8462,
+      "R@1": 0.5897,
+      "NDCG@1": 0.6923,
+      "P@3": 0.4359,
+      "R@3": 0.8333,
+      "NDCG@3": 0.7884,
+      "P@5": 0.2615,
+      "R@5": 0.8333,
+      "NDCG@5": 0.7884,
+      "P@10": 0.1308,
+      "R@10": 0.8333,
+      "NDCG@10": 0.7884,
+      "MRR": 0.8846,
+      "mean_latency_ms": 0.35
+    },
+    "dense": {
+      "P@1": 0.6923,
+      "R@1": 0.5128,
+      "NDCG@1": 0.6044,
+      "P@3": 0.4103,
+      "R@3": 0.8462,
+      "NDCG@3": 0.808,
+      "P@5": 0.2769,
+      "R@5": 0.9103,
+      "NDCG@5": 0.8219,
+      "P@10": 0.1615,
+      "R@10": 1.0,
+      "NDCG@10": 0.8461,
+      "MRR": 0.8462,
+      "mean_latency_ms": 67.12
+    },
+    "hybrid": {
+      "P@1": 0.9231,
+      "R@1": 0.6667,
+      "NDCG@1": 0.7912,
+      "P@3": 0.4872,
+      "R@3": 0.9487,
+      "NDCG@3": 0.9195,
+      "P@5": 0.3077,
+      "R@5": 0.9744,
+      "NDCG@5": 0.9281,
+      "P@10": 0.1615,
+      "R@10": 1.0,
+      "NDCG@10": 0.9302,
+      "MRR": 0.9615,
+      "mean_latency_ms": 49.05
+    },
+    "hybrid+rerank": {
+      "P@1": 0.9231,
+      "R@1": 0.6667,
+      "NDCG@1": 0.8352,
+      "P@3": 0.4872,
+      "R@3": 0.9487,
+      "NDCG@3": 0.9149,
+      "P@5": 0.3231,
+      "R@5": 1.0,
+      "NDCG@5": 0.9374,
+      "P@10": 0.1615,
+      "R@10": 1.0,
+      "NDCG@10": 0.9374,
+      "MRR": 0.9615,
+      "mean_latency_ms": 350.91
+    }
+  },
+  "per_query": {
+    "q1": {
+      "query": "Where does this document discuss database indexing?",
+      "bm25": [
+        "handbook.pdf#3",
+        "vector_db_lecture.wav",
+        "database_indexing.md"
+      ],
+      "dense": [
+        "database_indexing.md",
+        "handbook.pdf#3",
+        "handbook.pdf#1",
+        "search_podcast.wav",
+        "vector_search.md"
+      ],
+      "hybrid": [
+        "handbook.pdf#3",
+        "database_indexing.md",
+        "vector_db_lecture.wav",
+        "handbook.pdf#1",
+        "search_podcast.wav"
+      ],
+      "hybrid+rerank": [
+        "handbook.pdf#3",
+        "database_indexing.md",
+        "vector_db_lecture.wav",
+        "vector_search.md",
+        "query_optimization.md"
+      ]
+    },
+    "q2": {
+      "query": "how do I make lookups in a big table faster",
+      "bm25": [
+        "database_indexing.md",
+        "handbook.pdf#3"
+      ],
+      "dense": [
+        "handbook.pdf#3",
+        "IMG_0003.png",
+        "red_sports_car.png",
+        "query_optimization.md",
+        "IMG_0001.png"
+      ],
+      "hybrid": [
+        "handbook.pdf#3",
+        "database_indexing.md",
+        "IMG_0003.png",
+        "red_sports_car.png",
+        "query_optimization.md"
+      ],
+      "hybrid+rerank": [
+        "handbook.pdf#3",
+        "query_optimization.md",
+        "IMG_0003.png",
+        "red_sports_car.png",
+        "database_indexing.md"
+      ]
+    },
+    "q3": {
+      "query": "Find the image showing a red car near a building",
+      "bm25": [
+        "red_sports_car.png",
+        "car_maintenance.md",
+        "search_podcast.wav"
+      ],
+      "dense": [
+        "red_sports_car.png",
+        "IMG_0001.png",
+        "IMG_0003.png"
+      ],
+      "hybrid": [
+        "red_sports_car.png",
+        "IMG_0001.png",
+        "car_maintenance.md",
+        "IMG_0003.png",
+        "search_podcast.wav"
+      ],
+      "hybrid+rerank": [
+        "red_sports_car.png",
+        "IMG_0001.png",
+        "car_maintenance.md",
+        "IMG_0003.png",
+        "search_podcast.wav"
+      ]
+    },
+    "q4": {
+      "query": "approximate nearest neighbour graph index",
+      "bm25": [
+        "vector_search.md",
+        "vector_db_lecture.wav",
+        "database_indexing.md",
+        "search_podcast.wav",
+        "handbook.pdf#3"
+      ],
+      "dense": [
+        "vector_search.md",
+        "mars_planet.png",
+        "vector_db_lecture.wav",
+        "IMG_0003.png",
+        "red_sports_car.png"
+      ],
+      "hybrid": [
+        "vector_search.md",
+        "vector_db_lecture.wav",
+        "database_indexing.md",
+        "handbook.pdf#3",
+        "mars_planet.png"
+      ],
+      "hybrid+rerank": [
+        "vector_search.md",
+        "vector_db_lecture.wav",
+        "database_indexing.md",
+        "handbook.pdf#3",
+        "mars_planet.png"
+      ]
+    },
+    "q5": {
+      "query": "combining keyword and semantic search",
+      "bm25": [
+        "search_podcast.wav",
+        "vector_search.md",
+        "transformers_attention.md",
+        "handbook.pdf#3"
+      ],
+      "dense": [
+        "mars_planet.png",
+        "search_podcast.wav",
+        "IMG_0001.png",
+        "red_sports_car.png",
+        "handbook.pdf#3"
+      ],
+      "hybrid": [
+        "search_podcast.wav",
+        "handbook.pdf#3",
+        "vector_search.md",
+        "transformers_attention.md",
+        "mars_planet.png"
+      ],
+      "hybrid+rerank": [
+        "search_podcast.wav",
+        "vector_search.md",
+        "transformers_attention.md",
+        "handbook.pdf#3",
+        "mars_planet.png"
+      ]
+    },
+    "q6": {
+      "query": "self-attention in neural networks",
+      "bm25": [
+        "transformers_attention.md",
+        "vector_db_lecture.wav"
+      ],
+      "dense": [
+        "mars_planet.png",
+        "transformers_attention.md",
+        "vector_db_lecture.wav"
+      ],
+      "hybrid": [
+        "transformers_attention.md",
+        "vector_db_lecture.wav",
+        "mars_planet.png"
+      ],
+      "hybrid+rerank": [
+        "transformers_attention.md",
+        "vector_db_lecture.wav",
+        "mars_planet.png"
+      ]
+    },
+    "q7": {
+      "query": "robot exploring another planet",
+      "bm25": [
+        "mars_planet.png",
+        "mars_exploration.md"
+      ],
+      "dense": [
+        "mars_planet.png",
+        "mars_exploration.md"
+      ],
+      "hybrid": [
+        "mars_planet.png",
+        "mars_exploration.md"
+      ],
+      "hybrid+rerank": [
+        "mars_planet.png",
+        "mars_exploration.md"
+      ]
+    },
+    "q8": {
+      "query": "a sunny beach with the ocean",
+      "bm25": [],
+      "dense": [
+        "IMG_0002.png"
+      ],
+      "hybrid": [
+        "IMG_0002.png"
+      ],
+      "hybrid+rerank": [
+        "IMG_0002.png"
+      ]
+    },
+    "q9": {
+      "query": "write-ahead log durability",
+      "bm25": [
+        "handbook.pdf#4",
+        "handbook.pdf#2",
+        "handbook.pdf#3"
+      ],
+      "dense": [
+        "handbook.pdf#2",
+        "IMG_0003.png",
+        "mars_planet.png",
+        "handbook.pdf#4",
+        "handbook.pdf#1"
+      ],
+      "hybrid": [
+        "handbook.pdf#2",
+        "handbook.pdf#4",
+        "IMG_0003.png",
+        "mars_planet.png",
+        "handbook.pdf#1"
+      ],
+      "hybrid+rerank": [
+        "handbook.pdf#2",
+        "handbook.pdf#4",
+        "IMG_0003.png",
+        "mars_planet.png",
+        "handbook.pdf#3"
+      ]
+    },
+    "q10": {
+      "query": "preparing for a long distance running race",
+      "bm25": [
+        "marathon_training.md"
+      ],
+      "dense": [
+        "marathon_training.md"
+      ],
+      "hybrid": [
+        "marathon_training.md"
+      ],
+      "hybrid+rerank": [
+        "marathon_training.md"
+      ]
+    },
+    "q11": {
+      "query": "how to bake bread at home",
+      "bm25": [
+        "sourdough_baking.md"
+      ],
+      "dense": [
+        "sourdough_baking.md"
+      ],
+      "hybrid": [
+        "sourdough_baking.md"
+      ],
+      "hybrid+rerank": [
+        "sourdough_baking.md"
+      ]
+    },
+    "q12": {
+      "query": "green trees in a forest",
+      "bm25": [
+        "IMG_0003.png",
+        "handbook.pdf#3"
+      ],
+      "dense": [
+        "IMG_0003.png"
+      ],
+      "hybrid": [
+        "IMG_0003.png",
+        "handbook.pdf#3"
+      ],
+      "hybrid+rerank": [
+        "IMG_0003.png",
+        "handbook.pdf#3"
+      ]
+    },
+    "q13": {
+      "query": "how does product quantization save memory",
+      "bm25": [
+        "vector_search.md",
+        "vector_db_lecture.wav",
+        "handbook.pdf#1",
+        "handbook.pdf#3"
+      ],
+      "dense": [
+        "IMG_0001.png",
+        "vector_db_lecture.wav",
+        "vector_search.md",
+        "IMG_0003.png",
+        "red_sports_car.png"
+      ],
+      "hybrid": [
+        "vector_search.md",
+        "vector_db_lecture.wav",
+        "handbook.pdf#1",
+        "IMG_0001.png",
+        "IMG_0003.png"
+      ],
+      "hybrid+rerank": [
+        "vector_db_lecture.wav",
+        "vector_search.md",
+        "handbook.pdf#1",
+        "IMG_0001.png",
+        "IMG_0003.png"
+      ]
+    }
+  },
+  "settings": {
+    "candidates": 50,
+    "rerank_top": 20,
+    "rrf_k": 60
+  }
+}

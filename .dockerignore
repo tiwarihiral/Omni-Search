@@ -1,0 +1,7 @@
+.venv
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+backend/data
+frontend/dist
+backend/model_cache

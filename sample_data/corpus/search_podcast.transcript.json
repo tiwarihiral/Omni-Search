@@ -1,0 +1,27 @@
+[
+ [
+  0.0,
+  9.5,
+  "Welcome to the data podcast. Today we talk about building a search engine."
+ ],
+ [
+  9.5,
+  21.0,
+  "The first step is tokenization and an inverted index, which gives you keyword search with BM25."
+ ],
+ [
+  21.0,
+  33.0,
+  "Keyword search misses synonyms, so we add embeddings and vector similarity for semantic search."
+ ],
+ [
+  33.0,
+  46.0,
+  "Combining both, called hybrid search, with reciprocal rank fusion usually beats either alone."
+ ],
+ [
+  46.0,
+  58.0,
+  "Finally a cross-encoder reranker reads the query and passage together to reorder the top results."
+ ]
+]

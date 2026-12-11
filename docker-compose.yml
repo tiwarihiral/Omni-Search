@@ -1,0 +1,42 @@
+# Full stack: PostgreSQL + pgvector (metadata, logs, HNSW vectors), OpenSearch (BM25), API + UI.
+#   docker compose up --build        then open http://localhost:8000
+#   docker compose exec api python scripts/evaluate.py --reindex --corpus /app/sample_data/corpus --queries /app/sample_data/queries.json
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: omni
+      POSTGRES_PASSWORD: omni
+      POSTGRES_DB: omnisearch
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U omni -d omnisearch"]
+      interval: 5s
+      retries: 20
+
+  opensearch:
+    image: opensearchproject/opensearch:2.17.1
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"
+      OPENSEARCH_JAVA_OPTS: -Xms1g -Xmx1g
+    volumes: [osdata:/usr/share/opensearch/data]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health || exit 1"]
+      interval: 10s
+      retries: 30
+
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    environment:
+      OMNI_DATABASE_URL: postgresql://omni:omni@postgres:5432/omnisearch
+      OMNI_VECTOR_BACKEND: pgvector
+      OMNI_OPENSEARCH_URL: http://opensearch:9200
+      OMNI_MODELS: auto
+    ports: ["8000:8000"]
+    volumes: [media:/data, models:/models]
+    depends_on:
+      postgres: { condition: service_healthy }
+      opensearch: { condition: service_healthy }
+
+volumes: { pgdata: {}, osdata: {}, media: {}, models: {} }

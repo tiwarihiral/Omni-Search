@@ -1,0 +1,15 @@
+# Core install: pretrained models run on ONNX Runtime (via fastembed), no PyTorch needed.
+fastapi
+uvicorn[standard]
+python-multipart
+numpy
+pillow
+pypdf
+reportlab
+fastembed
+faster-whisper
+psycopg[binary]
+pgvector
+opensearch-py
+pytest
+httpx

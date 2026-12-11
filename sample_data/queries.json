@@ -1,0 +1,101 @@
+[
+  {
+    "id": "q1",
+    "query": "Where does this document discuss database indexing?",
+    "qrels": {
+      "handbook.pdf#3": 3,
+      "database_indexing.md": 3,
+      "query_optimization.md": 1
+    }
+  },
+  {
+    "id": "q2",
+    "query": "how do I make lookups in a big table faster",
+    "qrels": {
+      "database_indexing.md": 3,
+      "query_optimization.md": 2,
+      "handbook.pdf#3": 2
+    }
+  },
+  {
+    "id": "q3",
+    "query": "Find the image showing a red car near a building",
+    "qrels": {
+      "IMG_0001.png": 3,
+      "red_sports_car.png": 2
+    }
+  },
+  {
+    "id": "q4",
+    "query": "approximate nearest neighbour graph index",
+    "qrels": {
+      "vector_search.md": 3
+    }
+  },
+  {
+    "id": "q5",
+    "query": "combining keyword and semantic search",
+    "qrels": {
+      "search_podcast.wav": 3,
+      "vector_search.md": 1
+    }
+  },
+  {
+    "id": "q6",
+    "query": "self-attention in neural networks",
+    "qrels": {
+      "transformers_attention.md": 3
+    }
+  },
+  {
+    "id": "q7",
+    "query": "robot exploring another planet",
+    "qrels": {
+      "mars_exploration.md": 3
+    }
+  },
+  {
+    "id": "q8",
+    "query": "a sunny beach with the ocean",
+    "qrels": {
+      "IMG_0002.png": 3
+    }
+  },
+  {
+    "id": "q9",
+    "query": "write-ahead log durability",
+    "qrels": {
+      "handbook.pdf#2": 3,
+      "handbook.pdf#4": 1
+    }
+  },
+  {
+    "id": "q10",
+    "query": "preparing for a long distance running race",
+    "qrels": {
+      "marathon_training.md": 3
+    }
+  },
+  {
+    "id": "q11",
+    "query": "how to bake bread at home",
+    "qrels": {
+      "sourdough_baking.md": 3
+    }
+  },
+  {
+    "id": "q12",
+    "query": "green trees in a forest",
+    "qrels": {
+      "IMG_0003.png": 3
+    }
+  },
+  {
+    "id": "q13",
+    "query": "how does product quantization save memory",
+    "qrels": {
+      "vector_db_lecture.wav": 3,
+      "vector_search.md": 2
+    }
+  }
+]

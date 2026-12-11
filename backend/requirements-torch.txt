@@ -1,0 +1,6 @@
+# Optional PyTorch runtime (set OMNI_RUNTIME=torch). Install torch first from the CPU index:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+-r requirements.txt
+sentence-transformers
+open_clip_torch
+faiss-cpu
